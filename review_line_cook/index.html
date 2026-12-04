@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <style>body{--removed-body-scroll-bar-size:0px}</style>
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.1" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;light&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;medium&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;pip&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>Candidate review</title>
+    <script type="module" crossorigin src="./assets/index-BS9OPV3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-COAsv3dY.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-1ZlO9MEQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-VvkswZPD.js">
+    <link rel="modulepreload" crossorigin href="./assets/urls-Bmkau2Zk.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-BTvr7n5Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-CGU8CBNi.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-DvDXCyTc.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-DoCpFgIj.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-B6rWE--X.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-Cb9ETn9D.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-Cr6lHalz.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-DU2LW74J.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-3AN5uE3r.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-DIXNMrX4.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-BDi22Oyo.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-BXqG7rap.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-Cl_n5y-X.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-DCYXw25u.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-DbbX27NB.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-B5n99Weg.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-4gTaBdHM.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-Xy0JXi05.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-hs9TsZfv.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CR_81mKA.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-CVJpoLmI.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-nQN6MJFa.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Dj1uoOq1.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DQOZjU_1.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DKeU3t07.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BUO58MVG.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="./assets/lru-wBHae9DZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DeVsmLP8.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-SP3ZJH4Y.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-DQqazDuD.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="./assets/_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DYGb7JVP.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-DnV5ei1o.js">
+    <link rel="modulepreload" crossorigin href="./assets/reload-safe-BEuG5oPF.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-sq6ZEctG.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-DoMz3N7F.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-B4d5ET6l.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-DxPuXOJ6.js">
+    <link rel="modulepreload" crossorigin href="./assets/lazy-mount-v0sYPRtT.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-eqHUzR3C.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-DMkMBIOL.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-K7d7X7IP.js">
+    <link rel="modulepreload" crossorigin href="./assets/tabs-DL05ehq-.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="./assets/tree-actions-N9nyBr7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="./assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-B48drssO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-BbzXLP10.js">
+    <link rel="modulepreload" crossorigin href="./assets/output-cell-ClpmVjE0.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-CgQN1oIy.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-entries-B8c__xW1.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-BHn_rPvU.js">
+    <link rel="modulepreload" crossorigin href="./assets/create-keyed-selector-hook-C2X-OjEi.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-NsGt2qCV.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-BOOX-GG1.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-RujG-7Y2.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-DtFn3E_4.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-DeaDa7cr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-QOV9Rbxo.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-Bo1mivJY.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-DV8igiCJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-BzaOYApT.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-B98MuskG.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-DcRIX3wr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDeepCompareMemoize-Dzg7Lr5A.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-Up4h7KCc.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="./assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-gZZMoNRT.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="./assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-rP4HkGp8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.26.1\"\napp = marimo.App(width=\"medium\", app_title=\"Candidate review\")\n\n\n@app.cell\ndef _():\n    import altair as alt\n    import marimo as mo\n    import pandas as pd\n\n    return alt, mo, pd\n\n\n@app.cell\ndef _(mo, pd):\n    # Same notebook runs locally and as a static WASM page: data sits in public/ beside it.\n    # `marimo run notebooks/review.py -- --scenario bookkeeper`; the static page uses line_cook\n    SCENARIO = mo.cli_args().get(\"scenario\") or \"line_cook\"\n    df = pd.read_csv(str(mo.notebook_location() / \"public\" / f\"scenario_{SCENARIO}.csv\"))\n    df[\"experience_years\"] = df[\"experience_years\"].round(0)\n    _text = df.select_dtypes(\"object\").columns\n    df[_text] = df[_text].fillna(\"\")  # charts serialize to JSON, which has no NaN\n    job = df[df.persona == \"job\"].iloc[0]\n    # Blind phase: shuffle, give neutral IDs, and keep only the resume as submitted\n    # (text = derived profile + blank line + raw resume).\n    apps = (df[df.persona != \"job\"].sample(frac=1, random_state=7).reset_index(drop=True)\n            .assign(applicant=lambda d: [f\"A{i + 1:03d}\" for i in range(len(d))],\n                    resume=lambda d: d.text.str.split(\"\\n\\n\", n=1).str[-1]))\n    BLIND = [\"applicant\", \"title\", \"seniority\", \"experience_years\"]\n    SCORES = [\"score_emb_profile\", \"score_emb_raw\", \"score_bm25\", \"score_must_haves\",\n              \"score_title_match\", \"score_reranker\"]\n    return BLIND, SCORES, apps, job\n\n\n@app.cell\ndef _(apps, job, mo):\n    mo.md(f\"\"\"\n    # {job.title}\n    {job.location or job.state} \u0026middot; {len(apps)} applicants\n\n    **Step 1, blind review.** You see only what applicants submitted. Brush the map to narrow\n    the list, click a row to read the resume, then mark rows yes / maybe / no.\n    Scores stay hidden until step 2.\n    \"\"\")\n\n\n@app.cell\ndef _(mo):\n    get_calls, set_calls = mo.state({})\n    get_log, set_log = mo.state([])\n    return get_calls, get_log, set_calls, set_log\n\n\n@app.cell\ndef _(alt, apps, get_calls, mo):\n    _calls = get_calls()\n    # only blind fields go into the chart\n    _map = apps[[\"applicant\", \"x\", \"y\", \"title\", \"seniority\", \"experience_years\"]].assign(\n        call=apps.applicant.map(lambda i: _calls.get(i, \"not reviewed\"))).fillna(\"\")\n    _chart = (\n        alt.Chart(_map)\n        .mark_circle(size=70)\n        .encode(\n            x=alt.X(\"x\", axis=None), y=alt.Y(\"y\", axis=None),\n            color=alt.Color(\"call\", scale=alt.Scale(\n                domain=[\"not reviewed\", \"yes\", \"maybe\", \"no\"],\n                range=[\"#9aa5b1\", \"#2f9e44\", \"#f08c00\", \"#c92a2a\"])),\n            tooltip=[\"title\", \"seniority\", \"experience_years\"],\n        )\n        .properties(height=360, title=\"Similar resumes sit together. Position is not a rank.\")\n    )\n    pool_map = mo.ui.altair_chart(_chart)\n    pool_map\n    return (pool_map,)\n\n\n@app.cell\ndef _(BLIND, apps, get_calls, mo, pool_map):\n    _subset = pool_map.apply_selection(apps) if len(pool_map.value) else apps\n    _calls = get_calls()\n    _view = _subset[BLIND].assign(call=_subset.applicant.map(lambda i: _calls.get(i, \"\")))\n    pool_table = mo.ui.table(_view, selection=\"multi\", page_size=10, label=\"Applicants\")\n    pool_table\n    return (pool_table,)\n\n\n@app.cell\ndef _(mo, pool_table, set_calls):\n    selected = list(pool_table.value[\"applicant\"]) if len(pool_table.value) else []\n\n    def _mark(call):\n        return lambda _: set_calls(lambda c: {**c, **{i: call for i in selected}})\n\n    # marimo only sends clicks for UI elements bound to global names\n    mark_yes = mo.ui.button(label=\"Mark yes\", on_click=_mark(\"yes\"), disabled=not selected)\n    mark_maybe = mo.ui.button(label=\"Mark maybe\", on_click=_mark(\"maybe\"), disabled=not selected)\n    mark_no = mo.ui.button(label=\"Mark no\", on_click=_mark(\"no\"), disabled=not selected)\n    return mark_maybe, mark_no, mark_yes, selected\n\n\n@app.cell\ndef _(apps, get_calls, mark_maybe, mark_no, mark_yes, mo, selected):\n    _done = len(get_calls())\n    _resume = (apps.set_index(\"applicant\").loc[selected[-1], \"resume\"] if selected\n               else \"Select a row to read the resume.\")\n    mo.vstack([\n        mo.hstack([mo.hstack([mark_yes, mark_maybe, mark_no], justify=\"start\"),\n                   mo.md(f\"**{_done} of {len(apps)} reviewed**\")], justify=\"space-between\"),\n        mo.md(f\"\u003Cdiv style='max-height:260px;overflow:auto;font-size:.9em;white-space:pre-wrap'\u003E{_resume}\u003C/div\u003E\"),\n    ])\n\n\n@app.cell\ndef _(apps, get_calls, mo):\n    _left = len(apps) - len(get_calls())\n    reveal = mo.ui.switch(label=\"**Step 2, reveal the scores**\")\n    mo.vstack([\n        reveal,\n        mo.md(f\"_{_left} applicants not reviewed yet. In the real product the reveal waits for the full pass._\")\n        if _left else mo.md(\"\"),\n    ])\n    return (reveal,)\n\n\n@app.cell\ndef _(SCORES, alt, apps, get_calls, mo, reveal):\n    mo.stop(not reveal.value)\n    _calls = get_calls()\n    revealed = apps.assign(call=apps.applicant.map(lambda i: _calls.get(i, \"not reviewed\")),\n                           rank=apps.score_ensemble.rank(ascending=False).astype(int))\n    _picked = revealed.call.isin([\"yes\", \"maybe\"])\n    _high = revealed[\"rank\"] \u003C= 15\n    _missed = revealed[~_picked \u0026 _high \u0026 (revealed.call != \"not reviewed\")]\n    _passed = revealed[_picked \u0026 (revealed[\"rank\"] \u003E 50)]\n    _scatter = (\n        alt.Chart(revealed[[\"title\", \"call\", \"rank\", *SCORES]]).mark_circle(size=70).encode(\n            x=alt.X(\"score_emb_profile\", title=\"meaning (embedding)\"),\n            y=alt.Y(\"score_must_haves\", title=\"must-haves found\"),\n            color=alt.Color(\"call\", scale=alt.Scale(\n                domain=[\"not reviewed\", \"yes\", \"maybe\", \"no\"],\n                range=[\"#9aa5b1\", \"#2f9e44\", \"#f08c00\", \"#c92a2a\"])),\n            tooltip=[\"title\", \"call\", \"rank\", *SCORES],\n        ).properties(height=300, title=\"Your calls against meaning and must-have scores\")\n    )\n    mo.vstack([\n        mo.md(f\"\"\"\n        ## What the scorers say\n        - Scorers rank **{len(_missed)}** of your *no* calls in their top 15.\n        - **{len(_passed)}** of your yes/maybe picks rank below 50.\n        These are the places to look again, not to overrule automatically.\n        \"\"\"),\n        _scatter,\n    ])\n    return (revealed,)\n\n\n@app.cell\ndef _(mo, revealed):\n    _cols = [\"applicant\", \"title\", \"call\", \"rank\", \"score_ensemble\", \"scorer_disagreement\",\n             \"why_must_haves\", \"why_title_match\", \"why_reranker\", \"persona\", \"expected\"]\n    reveal_table = mo.ui.table(revealed[_cols].sort_values(\"rank\").reset_index(drop=True), selection=\"single\",\n                               page_size=10, label=\"All applicants with scores (persona/expected are the planted answers)\")\n    reason = mo.ui.text(placeholder=\"job-related reason, required to remove\", full_width=True)\n    mo.vstack([reveal_table, reason])\n    return reason, reveal_table\n\n\n@app.cell\ndef _(get_calls, mo, reason, reveal_table, set_calls, set_log):\n    # Asymmetric change after reveal: adding back is one click; removing needs a reason.\n    _row = reveal_table.value.iloc[0] if len(reveal_table.value) else None\n\n    def _change(new, why):\n        def _do(_):\n            old = get_calls().get(_row.applicant, \"not reviewed\")\n            set_calls(lambda c: {**c, _row.applicant: new})\n            set_log(lambda log: [*log, {\"applicant\": _row.applicant, \"from\": old, \"to\": new,\n                                        \"reason\": why, \"ensemble_rank\": int(_row[\"rank\"])}])\n        return _do\n\n    _can_remove = _row is not None and _row.call in (\"yes\", \"maybe\") and bool(reason.value.strip())\n    add_back = mo.ui.button(label=\"Add back (yes)\", on_click=_change(\"yes\", \"\"),\n                            disabled=_row is None or _row.call == \"yes\")\n    remove = mo.ui.button(label=\"Remove (no)\", on_click=_change(\"no\", reason.value),\n                          disabled=not _can_remove)\n    return add_back, remove\n\n\n@app.cell\ndef _(add_back, mo, remove):\n    mo.hstack([add_back, remove], justify=\"start\")\n\n\n@app.cell\ndef _(get_log, mo, pd):\n    _log = pd.DataFrame(get_log())\n    if _log.empty:\n        _out = mo.md(\"_No changes after reveal._\")\n    else:\n        _adds = (_log.to == \"yes\").sum()\n        _out = mo.vstack([mo.md(f\"**Changes after reveal:** {_adds} added back, {len(_log) - _adds} removed. \"\n                                \"A high flip rate means scores, not the reviewer, are deciding.\"),\n                          mo.ui.table(_log, selection=None)])\n    _out\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.26.1%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22%2C%20app_title%3D%22Candidate%20review%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20altair%20as%20alt%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20pandas%20as%20pd%0A%0A%20%20%20%20return%20alt%2C%20mo%2C%20pd%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20pd)%3A%0A%20%20%20%20%23%20Same%20notebook%20runs%20locally%20and%20as%20a%20static%20WASM%20page%3A%20data%20sits%20in%20public%2F%20beside%20it.%0A%20%20%20%20%23%20%60marimo%20run%20notebooks%2Freview.py%20--%20--scenario%20bookkeeper%60%3B%20the%20static%20page%20uses%20line_cook%0A%20%20%20%20SCENARIO%20%3D%20mo.cli_args().get(%22scenario%22)%20or%20%22line_cook%22%0A%20%20%20%20df%20%3D%20pd.read_csv(str(mo.notebook_location()%20%2F%20%22public%22%20%2F%20f%22scenario_%7BSCENARIO%7D.csv%22))%0A%20%20%20%20df%5B%22experience_years%22%5D%20%3D%20df%5B%22experience_years%22%5D.round(0)%0A%20%20%20%20_text%20%3D%20df.select_dtypes(%22object%22).columns%0A%20%20%20%20df%5B_text%5D%20%3D%20df%5B_text%5D.fillna(%22%22)%20%20%23%20charts%20serialize%20to%20JSON%2C%20which%20has%20no%20NaN%0A%20%20%20%20job%20%3D%20df%5Bdf.persona%20%3D%3D%20%22job%22%5D.iloc%5B0%5D%0A%20%20%20%20%23%20Blind%20phase%3A%20shuffle%2C%20give%20neutral%20IDs%2C%20and%20keep%20only%20the%20resume%20as%20submitted%0A%20%20%20%20%23%20(text%20%3D%20derived%20profile%20%2B%20blank%20line%20%2B%20raw%20resume).%0A%20%20%20%20apps%20%3D%20(df%5Bdf.persona%20!%3D%20%22job%22%5D.sample(frac%3D1%2C%20random_state%3D7).reset_index(drop%3DTrue)%0A%20%20%20%20%20%20%20%20%20%20%20%20.assign(applicant%3Dlambda%20d%3A%20%5Bf%22A%7Bi%20%2B%201%3A03d%7D%22%20for%20i%20in%20range(len(d))%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resume%3Dlambda%20d%3A%20d.text.str.split(%22%5Cn%5Cn%22%2C%20n%3D1).str%5B-1%5D))%0A%20%20%20%20BLIND%20%3D%20%5B%22applicant%22%2C%20%22title%22%2C%20%22seniority%22%2C%20%22experience_years%22%5D%0A%20%20%20%20SCORES%20%3D%20%5B%22score_emb_profile%22%2C%20%22score_emb_raw%22%2C%20%22score_bm25%22%2C%20%22score_must_haves%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22score_title_match%22%2C%20%22score_reranker%22%5D%0A%20%20%20%20return%20BLIND%2C%20SCORES%2C%20apps%2C%20job%0A%0A%0A%40app.cell%0Adef%20_(apps%2C%20job%2C%20mo)%3A%0A%20%20%20%20mo.md(f%22%22%22%0A%20%20%20%20%23%20%7Bjob.title%7D%0A%20%20%20%20%7Bjob.location%20or%20job.state%7D%20%26middot%3B%20%7Blen(apps)%7D%20applicants%0A%0A%20%20%20%20**Step%201%2C%20blind%20review.**%20You%20see%20only%20what%20applicants%20submitted.%20Brush%20the%20map%20to%20narrow%0A%20%20%20%20the%20list%2C%20click%20a%20row%20to%20read%20the%20resume%2C%20then%20mark%20rows%20yes%20%2F%20maybe%20%2F%20no.%0A%20%20%20%20Scores%20stay%20hidden%20until%20step%202.%0A%20%20%20%20%22%22%22)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20get_calls%2C%20set_calls%20%3D%20mo.state(%7B%7D)%0A%20%20%20%20get_log%2C%20set_log%20%3D%20mo.state(%5B%5D)%0A%20%20%20%20return%20get_calls%2C%20get_log%2C%20set_calls%2C%20set_log%0A%0A%0A%40app.cell%0Adef%20_(alt%2C%20apps%2C%20get_calls%2C%20mo)%3A%0A%20%20%20%20_calls%20%3D%20get_calls()%0A%20%20%20%20%23%20only%20blind%20fields%20go%20into%20the%20chart%0A%20%20%20%20_map%20%3D%20apps%5B%5B%22applicant%22%2C%20%22x%22%2C%20%22y%22%2C%20%22title%22%2C%20%22seniority%22%2C%20%22experience_years%22%5D%5D.assign(%0A%20%20%20%20%20%20%20%20call%3Dapps.applicant.map(lambda%20i%3A%20_calls.get(i%2C%20%22not%20reviewed%22))).fillna(%22%22)%0A%20%20%20%20_chart%20%3D%20(%0A%20%20%20%20%20%20%20%20alt.Chart(_map)%0A%20%20%20%20%20%20%20%20.mark_circle(size%3D70)%0A%20%20%20%20%20%20%20%20.encode(%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3Dalt.X(%22x%22%2C%20axis%3DNone)%2C%20y%3Dalt.Y(%22y%22%2C%20axis%3DNone)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20color%3Dalt.Color(%22call%22%2C%20scale%3Dalt.Scale(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20domain%3D%5B%22not%20reviewed%22%2C%20%22yes%22%2C%20%22maybe%22%2C%20%22no%22%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20range%3D%5B%22%239aa5b1%22%2C%20%22%232f9e44%22%2C%20%22%23f08c00%22%2C%20%22%23c92a2a%22%5D))%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20tooltip%3D%5B%22title%22%2C%20%22seniority%22%2C%20%22experience_years%22%5D%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20.properties(height%3D360%2C%20title%3D%22Similar%20resumes%20sit%20together.%20Position%20is%20not%20a%20rank.%22)%0A%20%20%20%20)%0A%20%20%20%20pool_map%20%3D%20mo.ui.altair_chart(_chart)%0A%20%20%20%20pool_map%0A%20%20%20%20return%20(pool_map%2C)%0A%0A%0A%40app.cell%0Adef%20_(BLIND%2C%20apps%2C%20get_calls%2C%20mo%2C%20pool_map)%3A%0A%20%20%20%20_subset%20%3D%20pool_map.apply_selection(apps)%20if%20len(pool_map.value)%20else%20apps%0A%20%20%20%20_calls%20%3D%20get_calls()%0A%20%20%20%20_view%20%3D%20_subset%5BBLIND%5D.assign(call%3D_subset.applicant.map(lambda%20i%3A%20_calls.get(i%2C%20%22%22)))%0A%20%20%20%20pool_table%20%3D%20mo.ui.table(_view%2C%20selection%3D%22multi%22%2C%20page_size%3D10%2C%20label%3D%22Applicants%22)%0A%20%20%20%20pool_table%0A%20%20%20%20return%20(pool_table%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20pool_table%2C%20set_calls)%3A%0A%20%20%20%20selected%20%3D%20list(pool_table.value%5B%22applicant%22%5D)%20if%20len(pool_table.value)%20else%20%5B%5D%0A%0A%20%20%20%20def%20_mark(call)%3A%0A%20%20%20%20%20%20%20%20return%20lambda%20_%3A%20set_calls(lambda%20c%3A%20%7B**c%2C%20**%7Bi%3A%20call%20for%20i%20in%20selected%7D%7D)%0A%0A%20%20%20%20%23%20marimo%20only%20sends%20clicks%20for%20UI%20elements%20bound%20to%20global%20names%0A%20%20%20%20mark_yes%20%3D%20mo.ui.button(label%3D%22Mark%20yes%22%2C%20on_click%3D_mark(%22yes%22)%2C%20disabled%3Dnot%20selected)%0A%20%20%20%20mark_maybe%20%3D%20mo.ui.button(label%3D%22Mark%20maybe%22%2C%20on_click%3D_mark(%22maybe%22)%2C%20disabled%3Dnot%20selected)%0A%20%20%20%20mark_no%20%3D%20mo.ui.button(label%3D%22Mark%20no%22%2C%20on_click%3D_mark(%22no%22)%2C%20disabled%3Dnot%20selected)%0A%20%20%20%20return%20mark_maybe%2C%20mark_no%2C%20mark_yes%2C%20selected%0A%0A%0A%40app.cell%0Adef%20_(apps%2C%20get_calls%2C%20mark_maybe%2C%20mark_no%2C%20mark_yes%2C%20mo%2C%20selected)%3A%0A%20%20%20%20_done%20%3D%20len(get_calls())%0A%20%20%20%20_resume%20%3D%20(apps.set_index(%22applicant%22).loc%5Bselected%5B-1%5D%2C%20%22resume%22%5D%20if%20selected%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20else%20%22Select%20a%20row%20to%20read%20the%20resume.%22)%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.hstack(%5Bmo.hstack(%5Bmark_yes%2C%20mark_maybe%2C%20mark_no%5D%2C%20justify%3D%22start%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.md(f%22**%7B_done%7D%20of%20%7Blen(apps)%7D%20reviewed**%22)%5D%2C%20justify%3D%22space-between%22)%2C%0A%20%20%20%20%20%20%20%20mo.md(f%22%3Cdiv%20style%3D'max-height%3A260px%3Boverflow%3Aauto%3Bfont-size%3A.9em%3Bwhite-space%3Apre-wrap'%3E%7B_resume%7D%3C%2Fdiv%3E%22)%2C%0A%20%20%20%20%5D)%0A%0A%0A%40app.cell%0Adef%20_(apps%2C%20get_calls%2C%20mo)%3A%0A%20%20%20%20_left%20%3D%20len(apps)%20-%20len(get_calls())%0A%20%20%20%20reveal%20%3D%20mo.ui.switch(label%3D%22**Step%202%2C%20reveal%20the%20scores**%22)%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20reveal%2C%0A%20%20%20%20%20%20%20%20mo.md(f%22_%7B_left%7D%20applicants%20not%20reviewed%20yet.%20In%20the%20real%20product%20the%20reveal%20waits%20for%20the%20full%20pass._%22)%0A%20%20%20%20%20%20%20%20if%20_left%20else%20mo.md(%22%22)%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%20(reveal%2C)%0A%0A%0A%40app.cell%0Adef%20_(SCORES%2C%20alt%2C%20apps%2C%20get_calls%2C%20mo%2C%20reveal)%3A%0A%20%20%20%20mo.stop(not%20reveal.value)%0A%20%20%20%20_calls%20%3D%20get_calls()%0A%20%20%20%20revealed%20%3D%20apps.assign(call%3Dapps.applicant.map(lambda%20i%3A%20_calls.get(i%2C%20%22not%20reviewed%22))%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20rank%3Dapps.score_ensemble.rank(ascending%3DFalse).astype(int))%0A%20%20%20%20_picked%20%3D%20revealed.call.isin(%5B%22yes%22%2C%20%22maybe%22%5D)%0A%20%20%20%20_high%20%3D%20revealed%5B%22rank%22%5D%20%3C%3D%2015%0A%20%20%20%20_missed%20%3D%20revealed%5B~_picked%20%26%20_high%20%26%20(revealed.call%20!%3D%20%22not%20reviewed%22)%5D%0A%20%20%20%20_passed%20%3D%20revealed%5B_picked%20%26%20(revealed%5B%22rank%22%5D%20%3E%2050)%5D%0A%20%20%20%20_scatter%20%3D%20(%0A%20%20%20%20%20%20%20%20alt.Chart(revealed%5B%5B%22title%22%2C%20%22call%22%2C%20%22rank%22%2C%20*SCORES%5D%5D).mark_circle(size%3D70).encode(%0A%20%20%20%20%20%20%20%20%20%20%20%20x%3Dalt.X(%22score_emb_profile%22%2C%20title%3D%22meaning%20(embedding)%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20y%3Dalt.Y(%22score_must_haves%22%2C%20title%3D%22must-haves%20found%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20color%3Dalt.Color(%22call%22%2C%20scale%3Dalt.Scale(%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20domain%3D%5B%22not%20reviewed%22%2C%20%22yes%22%2C%20%22maybe%22%2C%20%22no%22%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20range%3D%5B%22%239aa5b1%22%2C%20%22%232f9e44%22%2C%20%22%23f08c00%22%2C%20%22%23c92a2a%22%5D))%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20tooltip%3D%5B%22title%22%2C%20%22call%22%2C%20%22rank%22%2C%20*SCORES%5D%2C%0A%20%20%20%20%20%20%20%20).properties(height%3D300%2C%20title%3D%22Your%20calls%20against%20meaning%20and%20must-have%20scores%22)%0A%20%20%20%20)%0A%20%20%20%20mo.vstack(%5B%0A%20%20%20%20%20%20%20%20mo.md(f%22%22%22%0A%20%20%20%20%20%20%20%20%23%23%20What%20the%20scorers%20say%0A%20%20%20%20%20%20%20%20-%20Scorers%20rank%20**%7Blen(_missed)%7D**%20of%20your%20*no*%20calls%20in%20their%20top%2015.%0A%20%20%20%20%20%20%20%20-%20**%7Blen(_passed)%7D**%20of%20your%20yes%2Fmaybe%20picks%20rank%20below%2050.%0A%20%20%20%20%20%20%20%20These%20are%20the%20places%20to%20look%20again%2C%20not%20to%20overrule%20automatically.%0A%20%20%20%20%20%20%20%20%22%22%22)%2C%0A%20%20%20%20%20%20%20%20_scatter%2C%0A%20%20%20%20%5D)%0A%20%20%20%20return%20(revealed%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20revealed)%3A%0A%20%20%20%20_cols%20%3D%20%5B%22applicant%22%2C%20%22title%22%2C%20%22call%22%2C%20%22rank%22%2C%20%22score_ensemble%22%2C%20%22scorer_disagreement%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%22why_must_haves%22%2C%20%22why_title_match%22%2C%20%22why_reranker%22%2C%20%22persona%22%2C%20%22expected%22%5D%0A%20%20%20%20reveal_table%20%3D%20mo.ui.table(revealed%5B_cols%5D.sort_values(%22rank%22).reset_index(drop%3DTrue)%2C%20selection%3D%22single%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20page_size%3D10%2C%20label%3D%22All%20applicants%20with%20scores%20(persona%2Fexpected%20are%20the%20planted%20answers)%22)%0A%20%20%20%20reason%20%3D%20mo.ui.text(placeholder%3D%22job-related%20reason%2C%20required%20to%20remove%22%2C%20full_width%3DTrue)%0A%20%20%20%20mo.vstack(%5Breveal_table%2C%20reason%5D)%0A%20%20%20%20return%20reason%2C%20reveal_table%0A%0A%0A%40app.cell%0Adef%20_(get_calls%2C%20mo%2C%20reason%2C%20reveal_table%2C%20set_calls%2C%20set_log)%3A%0A%20%20%20%20%23%20Asymmetric%20change%20after%20reveal%3A%20adding%20back%20is%20one%20click%3B%20removing%20needs%20a%20reason.%0A%20%20%20%20_row%20%3D%20reveal_table.value.iloc%5B0%5D%20if%20len(reveal_table.value)%20else%20None%0A%0A%20%20%20%20def%20_change(new%2C%20why)%3A%0A%20%20%20%20%20%20%20%20def%20_do(_)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20old%20%3D%20get_calls().get(_row.applicant%2C%20%22not%20reviewed%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20set_calls(lambda%20c%3A%20%7B**c%2C%20_row.applicant%3A%20new%7D)%0A%20%20%20%20%20%20%20%20%20%20%20%20set_log(lambda%20log%3A%20%5B*log%2C%20%7B%22applicant%22%3A%20_row.applicant%2C%20%22from%22%3A%20old%2C%20%22to%22%3A%20new%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22reason%22%3A%20why%2C%20%22ensemble_rank%22%3A%20int(_row%5B%22rank%22%5D)%7D%5D)%0A%20%20%20%20%20%20%20%20return%20_do%0A%0A%20%20%20%20_can_remove%20%3D%20_row%20is%20not%20None%20and%20_row.call%20in%20(%22yes%22%2C%20%22maybe%22)%20and%20bool(reason.value.strip())%0A%20%20%20%20add_back%20%3D%20mo.ui.button(label%3D%22Add%20back%20(yes)%22%2C%20on_click%3D_change(%22yes%22%2C%20%22%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20disabled%3D_row%20is%20None%20or%20_row.call%20%3D%3D%20%22yes%22)%0A%20%20%20%20remove%20%3D%20mo.ui.button(label%3D%22Remove%20(no)%22%2C%20on_click%3D_change(%22no%22%2C%20reason.value)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20disabled%3Dnot%20_can_remove)%0A%20%20%20%20return%20add_back%2C%20remove%0A%0A%0A%40app.cell%0Adef%20_(add_back%2C%20mo%2C%20remove)%3A%0A%20%20%20%20mo.hstack(%5Badd_back%2C%20remove%5D%2C%20justify%3D%22start%22)%0A%0A%0A%40app.cell%0Adef%20_(get_log%2C%20mo%2C%20pd)%3A%0A%20%20%20%20_log%20%3D%20pd.DataFrame(get_log())%0A%20%20%20%20if%20_log.empty%3A%0A%20%20%20%20%20%20%20%20_out%20%3D%20mo.md(%22_No%20changes%20after%20reveal._%22)%0A%20%20%20%20else%3A%0A%20%20%20%20%20%20%20%20_adds%20%3D%20(_log.to%20%3D%3D%20%22yes%22).sum()%0A%20%20%20%20%20%20%20%20_out%20%3D%20mo.vstack(%5Bmo.md(f%22**Changes%20after%20reveal%3A**%20%7B_adds%7D%20added%20back%2C%20%7Blen(_log)%20-%20_adds%7D%20removed.%20%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%22A%20high%20flip%20rate%20means%20scores%2C%20not%20the%20reviewer%2C%20are%20deciding.%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mo.ui.table(_log%2C%20selection%3DNone)%5D)%0A%20%20%20%20_out%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.1",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "pip"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"app_title": "Candidate review", "sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

@@ -3,7 +3,8 @@
 Static, shareable build of the candidate-map scenarios: one small-business job posting and
 about 100 applicants per scenario, explored in [Embedding Atlas](https://github.com/apple/embedding-atlas).
 Each map opens on a **Blind review** tab (only what applicants submitted) and has a **Reveal**
-tab with six fit scores and where they disagree.
+tab with six fit scores and where they disagree. The line cook scenario also has a blind review
+notebook (marimo, Python running in the browser) and a HiPlot view of every score.
 
 Open `index.html` through any static web server (GitHub Pages serves this repo as-is).
 Locally: `python3 -m http.server 8765`, then http://localhost:8765.
